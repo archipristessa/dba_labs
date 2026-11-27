@@ -1,0 +1,109 @@
+erDiagram
+    artist ||--o{ album : "has"
+    album |o--o{ track : "contains"
+    genre |o--o{ track : "classifies"
+    media_type ||--o{ track : "encodes"
+    employee |o--o{ employee : "reports_to"
+    employee |o--o{ customer : "supports"
+    customer ||--o{ invoice : "places"
+    invoice ||--o{ invoice_line : "has"
+    track ||--o{ invoice_line : "sold_in"
+    playlist ||--o{ playlist_track : "includes"
+    track ||--o{ playlist_track : "listed_in"
+
+    artist {
+        int artist_id PK
+        varchar name "120, NULL"
+    }
+
+    album {
+        int album_id PK
+        varchar title "160, NOT NULL"
+        int artist_id FK "NOT NULL"
+    }
+
+    track {
+        int track_id PK
+        varchar name "200, NOT NULL"
+        int album_id FK "NULL"
+        int media_type_id FK "NOT NULL"
+        int genre_id FK "NULL"
+        varchar composer "220, NULL"
+        int milliseconds "NOT NULL"
+        int bytes "NULL"
+        numeric unit_price "10,2, NOT NULL"
+    }
+
+    genre {
+        int genre_id PK
+        varchar name "120, NULL"
+    }
+
+    media_type {
+        int media_type_id PK
+        varchar name "120, NULL"
+    }
+
+    playlist {
+        int playlist_id PK
+        varchar name "120, NULL"
+    }
+
+    playlist_track {
+        int playlist_id PK, FK
+        int track_id PK, FK
+    }
+
+    employee {
+        int employee_id PK
+        varchar last_name "20, NOT NULL"
+        varchar first_name "20, NOT NULL"
+        varchar title "30, NULL"
+        int reports_to FK "NULL"
+        timestamp birth_date "NULL"
+        timestamp hire_date "NULL"
+        varchar address "70, NULL"
+        varchar city "40, NULL"
+        varchar state "40, NULL"
+        varchar country "40, NULL"
+        varchar postal_code "10, NULL"
+        varchar phone "24, NULL"
+        varchar fax "24, NULL"
+        varchar email "60, NULL"
+    }
+
+    customer {
+        int customer_id PK
+        varchar first_name "40, NOT NULL"
+        varchar last_name "20, NOT NULL"
+        varchar company "80, NULL"
+        varchar address "70, NULL"
+        varchar city "40, NULL"
+        varchar state "40, NULL"
+        varchar country "40, NULL"
+        varchar postal_code "10, NULL"
+        varchar phone "24, NULL"
+        varchar fax "24, NULL"
+        varchar email "60, NOT NULL"
+        int support_rep_id FK "NULL"
+    }
+
+    invoice {
+        int invoice_id PK
+        int customer_id FK "NOT NULL"
+        timestamp invoice_date "NOT NULL"
+        varchar billing_address "70, NULL"
+        varchar billing_city "40, NULL"
+        varchar billing_state "40, NULL"
+        varchar billing_country "40, NULL"
+        varchar billing_postal_code "10, NULL"
+        numeric total "10,2, NOT NULL"
+    }
+
+    invoice_line {
+        int invoice_line_id PK
+        int invoice_id FK "NOT NULL"
+        int track_id FK "NOT NULL"
+        numeric unit_price "10,2, NOT NULL"
+        int quantity "NOT NULL"
+    }
