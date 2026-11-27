@@ -1,0 +1,38 @@
+# Статус миграций Flyway
+
+## Вывод flyway info
+
+```
+Database: jdbc:postgresql://localhost:5432/eshop (PostgreSQL 18.6)
+Schema version: 008
++------------+---------+-----------------------------+----------+---------------------+------------+----------+
+| Category   | Version | Description                 | Type     | Installed On        | State      | Undoable |
++------------+---------+-----------------------------+----------+---------------------+------------+----------+
+|            | 1       | initial_eshop_schema        | BASELINE | 2026-11-05 21:43:27 | Baseline   | No       |
+| Versioned  | 002     | add products category       | SQL      | 2026-11-05 21:43:51 | Success    | No       |
+| Versioned  | 003     | create promo codes          | SQL      | 2026-11-05 21:44:08 | Success    | No       |
+| Repeatable |         | orders summary view         | SQL      | 2026-11-05 21:44:08 | Superseded |          |
+| Versioned  | 004     | add customer loyalty points | SQL      | 2026-11-05 21:44:59 | Success    | No       |
+| Versioned  | 006     | fix manager id              | SQL      | 2026-11-05 21:45:52 | Success    | No       |
+| Versioned  | 007     | add confirmed at safe       | SQL      | 2026-11-05 21:46:12 | Success    | No       |
+| Versioned  | 008     | rename customer name        | SQL      | 2026-11-05 21:46:35 | Success    | No       |
+| Repeatable |         | orders summary view         | SQL      | 2026-11-05 21:46:47 | Success    |          |
++------------+---------+-----------------------------+----------+---------------------+------------+----------+
+```
+
+## Проверка целостности
+
+- [x] Все миграции Applied/Success — актуальная версия схемы **008**, записей `Failed` нет
+- [x] Нет failed записей — `flyway repair` не требуется
+- [x] `flyway_schema_history` актуальна — 9 записей: BASELINE, версионные V002–V004, V006–V008
+      и две записи R-миграции (старая `Superseded`, новая `Success`)
+- [x] Схема БД соответствует ожиданиям — `flyway validate` проходит, слепок схемы в `eshop_final_schema.sql`
+
+## Примечания
+
+- Версии `V005` в истории нет: миграция отозвана (файл переименован в `.bak`), её изменения
+  откачены, исправление выпущено как `V006`.
+- `V001` отсутствует по замыслу: начальная схема зафиксирована командой
+  `baseline -baselineVersion=1` (в истории — запись типа `BASELINE`).
+- R-миграция `orders_summary` присутствует дважды: `Superseded` — версия с `customers.name`,
+  `Success` — версия после переименования в `V008`.

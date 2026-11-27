@@ -47,6 +47,21 @@ eshop-migrations/   рабочий проект Flyway (все миграции 
 Артефакты прогнаны с нуля на отдельной БД: `baseline 1` → V002 → V003 → R__,
 `flyway validate` проходит, `orders_summary` создаётся.
 
+## Артефакты лаб. 10 (по шаблонам)
+
+| Файл | Что содержит |
+|---|---|
+| [`labs/lab_10/V006__fix_manager_id.sql`](labs/lab_10/V006__fix_manager_id.sql) | фикс отозванной V005: `ADD COLUMN IF NOT EXISTS` → заполнение `0` → проверка → `SET NOT NULL` |
+| [`labs/lab_10/V007__add_confirmed_at_safe.sql`](labs/lab_10/V007__add_confirmed_at_safe.sql) | zero-downtime `ADD NOT NULL` в 3 шага (`created_at` → `confirmed_at`) |
+| [`labs/lab_10/V008__rename_customer_name.sql`](labs/lab_10/V008__rename_customer_name.sql) | zero-downtime `RENAME COLUMN` в 5 шагов (`name` → `full_name` + переключение `orders_summary`) |
+| [`labs/lab_10/final_flyway_status.txt`](labs/lab_10/final_flyway_status.txt) | вывод `flyway info` (схема 008) и проверка целостности истории |
+| [`labs/lab_10/eshop_final_schema.sql`](labs/lab_10/eshop_final_schema.sql) | слепок схемы `pg_dump --schema-only` |
+| [`labs/lab_10/eshop_project_report.md`](labs/lab_10/eshop_project_report.md) | итоговый отчёт проекта по шаблону (9 разделов, ERD) |
+
+Миграции V006–V008 прогнаны по порядку на отдельной БД: `manager_id` и `confirmed_at` становятся
+`NOT NULL` с корректными значениями, `customers.name` переименовывается в `full_name`,
+представление `orders_summary` продолжает работать.
+
 ### Как запустить
 
 ```powershell
