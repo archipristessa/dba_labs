@@ -15,8 +15,7 @@ labs/
 ├── lab_7/     индексы, autovacuum, PgBouncer
 ├── lab_8/     информационная безопасность: pgAudit, TLS, pgcrypto
 ├── lab_9/     Flyway: отчёт + артефакты миграций
-├── lab_10/    rollback, zero-downtime, итоговый отчёт проекта
-└── summary_report.md
+└── lab_10/    rollback, zero-downtime, итоговый отчёт проекта
 eshop-migrations/   рабочий проект Flyway (все миграции V002–V008)
 ```
 
@@ -31,8 +30,6 @@ eshop-migrations/   рабочий проект Flyway (все миграции 
 | 8 | ИБ: pgAudit, TLS, pgcrypto, 152-ФЗ | [`lab_8/lab_08_ib_checklist.md`](labs/lab_8/lab_08_ib_checklist.md) |
 | 9 | Flyway: миграции, Migration Plan, Runbook | [`lab_9/lab09_report.md`](labs/lab_9/lab09_report.md), [`lab_9/migration_plan_V003.md`](labs/lab_9/migration_plan_V003.md) |
 | 10 | Rollback, zero-downtime, защита проекта | [`lab_10/lab10_report.md`](labs/lab_10/lab10_report.md), [`lab_10/eshop_project_report.md`](labs/lab_10/eshop_project_report.md) |
-
-Сводный отчёт по всем работам: [`labs/summary_report.md`](labs/summary_report.md)
 
 ## Артефакты лаб. 9 (по шаблонам)
 
