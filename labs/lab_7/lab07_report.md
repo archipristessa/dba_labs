@@ -197,7 +197,7 @@ INFO:  "orders": scanned 3640 of 3640 pages, containing 200000 live rows and 0 d
 
 ## Часть 4. Обоснование архитектурного изменения
 
-Документ: [`pgbouncer_justification.md`](pgbouncer_justification.md) — заполнен измеренными числами
+Документ: [`lab_07_pgbouncer_justification.md`](lab_07_pgbouncer_justification.md) — заполнен измеренными числами
 (60 → 10 backend-процессов, 4,4 МБ приватной памяти на процесс, 264 МБ → 55 МБ).
 
 ---

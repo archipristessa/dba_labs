@@ -208,7 +208,8 @@ Flyway выполнил миграцию в транзакции и **полно
 
 | Файл | Что содержит |
 |---|---|
-| `eshop-migrations/migration_plan_V003.md` | Migration Plan V003 (по новому шаблону) + Runbook деплоя |
+| `lab_9/migration_plan_V003.md` | Migration Plan V003 по шаблону преподавателя (в этой папке) |
+| `eshop-migrations/migration_plan_V003.md` | тот же план в расширенной редакции обновлённой лабы + Runbook |
 | `eshop-migrations/migration_plan_V004.md` | Migration Plan V004 + приложение с прогоном из задания 2 |
 
 Структура плана V003 (как требует лаба): файл миграции, автор, целевая среда, окно деплоя,

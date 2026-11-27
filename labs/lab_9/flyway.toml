@@ -1,0 +1,22 @@
+# Конфигурация Flyway для базы eshop (Flyway 10.x)
+
+[environments.default]
+url      = "jdbc:postgresql://localhost:5432/eshop"
+user     = "postgres"
+
+# Пароль оставлен пустым, как в шаблоне.
+# Перед запуском впишите пароль роли postgres или выставьте переменную окружения FLYWAY_PASSWORD.
+password = ""
+
+[flyway]
+# locations задаётся в этой секции: в [environments.*] Flyway 10 его игнорирует
+# и ищет каталог ./sql (WARNING: No locations configured).
+locations = ["filesystem:migrations"]
+
+# Защита от случайного flyway clean — удаляет все объекты схемы.
+cleanDisabled = true
+
+# Схема уже существует (создана в лаб. 02), поэтому baseline выполняется автоматически:
+# всё до версии 1 считается применённым.
+baselineOnMigrate = true
+baselineVersion = "1"

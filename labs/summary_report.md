@@ -11,7 +11,7 @@
 
 ### Лабораторная №5 — Мониторинг, блокировки, журналирование
 
-Отчёт: [`db_health_report.md`](db_health_report.md)
+Отчёт: [`db_health_report.md`](lab_5/db_health_report.md)
 
 - Смоделирована блокировка: сессия в `idle in transaction` (pid 4064) держала строку `orders.id = 1`,
   вторая сессия (pid 12152) ждала с `wait_event_type = Lock`, `wait_event = transactionid`.
@@ -24,7 +24,7 @@
 
 ### Лабораторная №6 — Анализ запросов: pg_stat_statements, EXPLAIN, pgBadger
 
-Отчёт: [`lab06_report.md`](lab06_report.md)
+Отчёт: [`lab_06_report.md`](lab_6/lab_06_report.md)
 
 - Загружены данные: 20 000 / 1 000 / 200 000 / 600 000 строк (16,6 с), характеристики совпали с эталоном
   (1 007 клиентов MSK, 8 124 заказа за 30 дней).
@@ -40,7 +40,7 @@
 
 ### Лабораторная №7 — Индексы, autovacuum, PgBouncer
 
-Отчёт: [`lab07_report.md`](lab07_report.md), обоснование: [`pgbouncer_justification.md`](pgbouncer_justification.md)
+Отчёт: [`lab07_report.md`](lab_7/lab07_report.md), обоснование: [`lab_07_pgbouncer_justification.md`](lab_7/lab_07_pgbouncer_justification.md)
 
 - Статусы перераспределены, числа совпали с эталоном (delivered 170 033 … pending 3 922).
 - Полный индекс по `status`: 1 400 кБ, запрос 42,3 → 6,3 мс. Частичный — **88 кБ (в 16 раз меньше)**, 5,4 мс.
@@ -56,7 +56,7 @@
 
 ### Лабораторная №8 — Информационная безопасность
 
-Отчёт: [`lab08_report.md`](lab08_report.md), чек-лист: [`ib_checklist.md`](ib_checklist.md)
+Отчёт: [`lab_08_ib_checklist.md`](lab_8/lab_08_ib_checklist.md)
 
 - **TLS:** `ssl = on`, самоподписанный `CN=localhost`, соединение `TLSv1.3 / TLS_AES_256_GCM_SHA384`;
   в `pg_hba.conf` — `hostssl` + `hostnossl ... reject` для `app_backend`:
@@ -72,7 +72,7 @@
 
 ### Лабораторная №9 — Flyway: миграции схемы
 
-Отчёт: [`lab09_report.md`](lab09_report.md), проект: `dba/eshop-migrations/`
+Отчёт: [`lab09_report.md`](lab_9/lab09_report.md), артефакты: [`lab_9/`](lab_9/)
 
 - Flyway 10.22.0 установлен в `C:\tools\flyway-10`, создан `flyway.toml` с `cleanDisabled = true`.
 - `baseline -baselineVersion=1` → в истории запись `initial_eshop_schema`.
@@ -93,7 +93,7 @@
 
 ### Лабораторная №10 — Rollback, zero-downtime, итоговая защита
 
-Отчёт: [`lab10_report.md`](lab10_report.md), итоговый отчёт: [`eshop_project_report.md`](eshop_project_report.md)
+Отчёт: [`lab10_report.md`](lab_10/lab10_report.md), итоговый отчёт: [`eshop_project_report.md`](lab_10/eshop_project_report.md)
 
 - V005 (`ADD COLUMN manager_id INTEGER NOT NULL`) упала с `contains null values`, изменения откатаны;
   миграция отозвана, исправление выпущено как V006 — `manager_id = 0` у 200 000 строк.
@@ -111,16 +111,17 @@
 
 | Файл | Что это |
 |---|---|
-| `labs/reports/db_health_report.md` | отчёт лаб. 5 |
-| `labs/reports/lab06_report.md` | отчёт лаб. 6 |
-| `labs/reports/lab07_report.md` | отчёт лаб. 7 |
-| `labs/reports/pgbouncer_justification.md` | обоснование PgBouncer (лаб. 7, ч. 4) |
-| `labs/reports/lab08_report.md` | отчёт лаб. 8 |
-| `labs/reports/ib_checklist.md` | ИБ-чек-лист (лаб. 8, ч. 4) |
-| `labs/reports/lab09_report.md` | отчёт лаб. 9 |
-| `labs/reports/lab10_report.md` | отчёт лаб. 10 |
-| `labs/reports/eshop_project_report.md` | итоговый отчёт по проекту + подготовка к защите |
-| `dba/eshop-migrations/` | Flyway-проект: `flyway.toml`, 7 миграций, 2 Migration Plan |
+| `labs/lab_1/chinook_erd_isobaeva.mermaid` | ERD диаграмма Chinook (лаб. 1) |
+| `labs/lab_5/db_health_report.md` | отчёт лаб. 5 |
+| `labs/lab_6/lab_06_report.md` | отчёт лаб. 6 (по шаблону) |
+| `labs/lab_7/lab07_report.md` | отчёт лаб. 7 |
+| `labs/lab_7/lab_07_pgbouncer_justification.md` | обоснование PgBouncer (лаб. 7, ч. 4, по шаблону) |
+| `labs/lab_8/lab_08_ib_checklist.md` | ИБ-чек-лист (лаб. 8, по шаблону) |
+| `labs/lab_9/lab09_report.md` | отчёт лаб. 9 |
+| `labs/lab_9/flyway.toml`, `migration_plan_V003.md`, `migrations/` | артефакты лаб. 9 по шаблонам |
+| `labs/lab_10/lab10_report.md` | отчёт лаб. 10 |
+| `labs/lab_10/eshop_project_report.md` | итоговый отчёт по проекту + подготовка к защите |
+| `eshop-migrations/` | рабочий Flyway-проект: все миграции V002–V008, `test-task2/` |
 | `labs/work/final_flyway_status.txt` | вывод `flyway info` (лаб. 10, п. 3.2) |
 | `labs/work/eshop_final_schema.sql` | слепок схемы `pg_dump --schema-only` (лаб. 10, п. 3.3) |
 | `labs/work/eshop_report.txt` | отчёт pgBadger (лаб. 6, ч. 3) |
